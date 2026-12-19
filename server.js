@@ -5,8 +5,10 @@ import cors from "cors";
 
 import users from "./routes/users.js";
 import auth from "./routes/auth.js";
+import coursework from "./routes/coursework.js";
 
 import errorHandler from "./middleware/errorHandler.js";
+import requireAuth from "./middleware/auth.js";
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -24,6 +26,7 @@ app.get("/", (req, res) => {
 // Register the routes
 app.use("/users", users);
 app.use("/auth", auth);
+app.use("/coursework", requireAuth, coursework);
 
 // Unknown routes get a JSON 404 instead of Express's HTML page
 app.use((req, res) => {
