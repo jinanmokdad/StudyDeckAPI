@@ -4,14 +4,14 @@
   "description": "Express + Prisma + PostgreSQL backend for the StudyDeck mobile app",
   "main": "server.js",
   "type": "module",
-  "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js",
-    "db:push": "prisma db push",
-    "db:generate": "prisma generate",
-    "seed": "node prisma/seed.js",
-    "demo:ownership": "node scripts/ownership-demo.js"
-  },
+"scripts": {
+  "start": "node --experimental-strip-types server.js",
+  "dev": "node --experimental-strip-types --watch server.js",
+  "db:push": "prisma db push",
+  "db:generate": "prisma generate",
+  "seed": "node --experimental-strip-types prisma/seed.js",
+  "demo:ownership": "node scripts/ownership-demo.js"
+},
   "license": "ISC",
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
