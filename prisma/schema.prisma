@@ -1,0 +1,56 @@
+generator client {
+    provider               = "prisma-client"
+    output                 = "../generated/prisma"
+    moduleFormat           = "esm"
+    generatedFileExtension = "ts"
+    importFileExtension    = "ts"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+// A registered student. One user has many coursework items.
+model User {
+    id           Int          @id @default(autoincrement())
+    name         String
+    email        String       @unique
+    passwordHash String
+    createdAt    DateTime     @default(now())
+    coursework   Coursework[]
+}
+
+// One assignment, quiz, project or exam that belongs to one user.
+model Coursework {
+    id        Int              @id @default(autoincrement())
+    title     String
+    course    String
+    type      CourseworkType
+    dueDate   DateTime         @db.Date
+    weight    Float
+    status    CourseworkStatus @default(TODO)
+    notes     String           @default("")
+    createdAt DateTime         @default(now())
+    updatedAt DateTime         @updatedAt
+
+    // Every coursework item must have an owner. Deleting a user deletes their coursework.
+    userId Int
+    user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    // The same user cannot have two items with the same title in the same course.
+    @@unique([userId, title, course])
+    @@index([userId, dueDate])
+}
+
+enum CourseworkType {
+    ASSIGNMENT
+    QUIZ
+    PROJECT
+    EXAM
+}
+
+enum CourseworkStatus {
+    TODO
+    IN_PROGRESS
+    DONE
+}
