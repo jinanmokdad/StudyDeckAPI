@@ -3,6 +3,9 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 
+import users from "./routes/users.js";
+import auth from "./routes/auth.js";
+
 import errorHandler from "./middleware/errorHandler.js";
 
 const app = express();
@@ -17,6 +20,10 @@ app.get("/", (req, res) => {
         message: "StudyDeck API is running!"
     });
 });
+
+// Register the routes
+app.use("/users", users);
+app.use("/auth", auth);
 
 // Unknown routes get a JSON 404 instead of Express's HTML page
 app.use((req, res) => {
