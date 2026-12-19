@@ -9,7 +9,8 @@
     "dev": "node --watch server.js",
     "db:push": "prisma db push",
     "db:generate": "prisma generate",
-    "seed": "node prisma/seed.js"
+    "seed": "node prisma/seed.js",
+    "demo:ownership": "node scripts/ownership-demo.js"
   },
   "license": "ISC",
   "dependencies": {
