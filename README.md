@@ -11,7 +11,7 @@ The mobile app is in a separate repository: **StudyDeck** (`https://github.com/j
 
 ## Requirements
 
-- Node.js 22.18 or newer (Node 24 recommended, as in class)
+- Node.js 22.6 or newer (Node 24 recommended, as in class). The npm scripts use `--experimental-strip-types`, so Node can load the generated Prisma Client (`.ts` files) on Node 22.
 - A PostgreSQL database. I used **Supabase**, as in class.
 
 ## Setup
